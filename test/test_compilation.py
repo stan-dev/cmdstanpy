@@ -255,6 +255,14 @@ def test_model_format_includes() -> None:
     assert 'real divide_real_by_two(real x)' in formatted
 
 
+def test_model_format_stanc_error() -> None:
+    stan = os.path.join(DATAFILES_PATH, 'bad_syntax.stan')
+
+    with pytest.raises(RuntimeError, match="Stanc formatting failed") as exc:
+        format_stan_file(stan)
+    assert 'Syntax error' in str(exc.value)
+
+
 def test_compilation_options_resolution() -> None:
     out = resolve_cpp_options(None, multithreading=False)
     assert not out
