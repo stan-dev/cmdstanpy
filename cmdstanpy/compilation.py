@@ -509,6 +509,10 @@ def format_stan_file(
         else:
             print(result)
 
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(
+            f"Stanc formatting failed for '{stan_file}'. Console:\n{e.stderr}"
+        ) from e
     except (ValueError, RuntimeError) as e:
         raise RuntimeError("Stanc formatting failed") from e
 
