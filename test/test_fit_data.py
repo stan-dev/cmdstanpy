@@ -16,8 +16,8 @@ DATAFILES_PATH = os.path.join(HERE, 'data')
 BERNOULLI_DATA = {"N": 10, "y": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1]}
 
 
-@pytest.fixture(scope='module')
-def bernoulli_model() -> CmdStanModel:
+@pytest.fixture(scope='module', name='bernoulli_model')
+def fixture_bernoulli_model() -> CmdStanModel:
     return CmdStanModel(
         stan_file=os.path.join(DATAFILES_PATH, 'bernoulli.stan')
     )
@@ -45,8 +45,9 @@ def test_data_is_read_lazily(bernoulli_model: CmdStanModel) -> None:
     fit = bernoulli_model.optimize(data=BERNOULLI_DATA)
     assert fit._data is None
     assert fit.data == BERNOULLI_DATA
-    assert fit._data is not None
-    assert fit.data is fit.data
+    cached = fit._data
+    assert cached is not None
+    assert fit.data is cached
 
 
 @pytest.mark.parametrize(
@@ -133,7 +134,8 @@ def test_save_output_files_leaves_user_data_file(
             fit.save_output_files(out_dir)
             assert os.path.exists(data_file)
             assert 'my_data.json' not in os.listdir(out_dir)
-            assert fit.data["N"] == 10
+            data = fit.data
+            assert data is not None and data["N"] == 10
 
 
 def test_missing_data_file_raises(bernoulli_model: CmdStanModel) -> None:
