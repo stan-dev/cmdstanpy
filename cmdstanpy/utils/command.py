@@ -23,7 +23,7 @@ def do_command(
     either streams outputs to supplied output stream or sends
     each line (stripped) to the supplied progress bar callback hook.
 
-    Raises ``RuntimeError`` on non-zero return code or execption ``OSError``.
+    Raises ``RuntimeError`` on non-zero return code or exception ``OSError``.
 
     :param cmd: command and args.
     :param cwd: directory in which to run command, if unspecified,
@@ -31,7 +31,7 @@ def do_command(
     :param fd_out: when supplied, streams to this output stream,
         else writes to sys.stdout.
     :param pbar: optional callback hook to tqdm, which takes
-       single ``str`` arguent, see:
+       single ``str`` argument, see:
        https://github.com/tqdm/tqdm#hooks-and-callbacks.
 
     """

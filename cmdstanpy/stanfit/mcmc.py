@@ -792,7 +792,7 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
         and the sample consists of 4 chains with 1000 post-warmup draws,
         this function will return a numpy.ndarray with shape (4000,3,3).
 
-        This functionaltiy is also available via a shortcut using ``.`` -
+        This functionality is also available via a shortcut using ``.`` -
         writing ``fit.a`` is a synonym for ``fit.stan_variable("a")``
 
         :param var: variable name

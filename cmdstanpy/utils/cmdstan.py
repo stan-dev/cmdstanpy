@@ -155,7 +155,7 @@ def validate_cmdstan_path(path: str) -> None:
         raise ValueError(f'No CmdStan directory, path {path} does not exist.')
     if not os.path.exists(os.path.join(path, 'makefile')):
         raise ValueError(
-            f'CmdStan installataion missing makefile, path {path} is invalid.'
+            f'CmdStan installation missing makefile, path {path} is invalid.'
             ' You may wish to re-install cmdstan by running command '
             '"install_cmdstan --overwrite", or Python code '
             '"import cmdstanpy; cmdstanpy.install_cmdstan(overwrite=True)"'
@@ -223,7 +223,7 @@ def cmdstan_version() -> tuple[int, ...] | None:
     returns Tuple(Major, minor).
 
     If CmdStan installation is not found or cannot parse version from makefile
-    logs warning and returns None.  Lenient behavoir required for CI tests,
+    logs warning and returns None.  Lenient behavior required for CI tests,
     per comment:
     https://github.com/stan-dev/cmdstanpy/pull/321#issuecomment-733817554
     """
@@ -617,7 +617,7 @@ def install_cmdstan(
         downloading and unpacking CmdStan.  Default is ``False``.
 
     :param verbose: Boolean value; when ``True``, show console output from all
-        intallation steps, i.e., download, build, and test CmdStan release.
+        installation steps, i.e., download, build, and test CmdStan release.
         Default is ``False``.
     :param cores: Integer, number of cores to use in the ``make`` command.
         Default is 1 core.

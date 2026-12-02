@@ -15,3 +15,4 @@ docsrc/_build
 .DS_Store
 .mypy_cache
 *.dll
+*.lock

@@ -438,7 +438,7 @@ def format_stan_file(
         than printing it. By default False
     :param canonicalize: Whether or not the compiler should 'canonicalize'
         the Stan model, removing things like deprecated syntax. Default is
-        False. If True, all canonicalizations are run. If it is a list of
+        False. If True, all canonicalization are run. If it is a list of
         strings, those options are passed to stanc (new in Stan 2.29)
     :param max_line_length: Set the wrapping point for the formatter. The
         default value is 78, which wraps most lines by the 80th character.

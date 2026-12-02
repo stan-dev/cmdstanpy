@@ -75,6 +75,9 @@ line-length = 80
 skip-string-normalization = true
 target-version = ['py310', 'py311', 'py312', 'py313', 'py314']
 
+[tool.codespell]
+skip = "*.lock,./docs"
+
 [tool.isort]
 multi_line_output = 3
 include_trailing_comma = true
