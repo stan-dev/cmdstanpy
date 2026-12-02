@@ -33,7 +33,7 @@ A CmdStanModel object encapsulates the Stan program. It manages program compilat
     draw from a Laplace approximatation centered at the posterior mode found by ``optimize``.
 
 :meth:`~CmdStanModel.pathfinder`
-    runs the Pathfinder variational inference parameters to recieve approximate draws from the posterior.
+    runs the Pathfinder variational inference parameters to receive approximate draws from the posterior.
 
 :meth:`~CmdStanModel.variational`
     run CmdStan’s automatic differentiation variational inference (ADVI) algorithm to approximate the posterior distribution.

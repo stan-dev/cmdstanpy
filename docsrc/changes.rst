@@ -55,7 +55,7 @@ CmdStanPy 1.3.0
  - Cleaned up TQDM usage
  - Removed support for Python 3.8
  - Deprecated supplying an initial ``metric`` argument to :meth:`~CmdStanModel.sample` and the ``metric`` property on :class:`CmdStanMCMC`. Both have been renamed to ``inv_metric``
- - Improved compability with Stan 2.37
+ - Improved compatibility with Stan 2.37
  - Return codes from failing subprocess are now reported unchanged
 
 Reminder: We anticipate the next release of CmdStanPy will be version 2.0, which will remove all existing deprecations.
@@ -111,7 +111,7 @@ CmdStanPy 1.2.0
 ---------------
 - **New functionality**
 
-  - The Pathfinder algorithm (available in CmdStan 2.33+) is now availble as :meth:`CmdStanModel.pathfinder`.
+  - The Pathfinder algorithm (available in CmdStan 2.33+) is now available as :meth:`CmdStanModel.pathfinder`.
   - Laplace approximations (available in CmdStan 2.32+) are now available as :meth:`CmdStanModel.laplace_sample`.
   - The :meth:`CmdStanModel.optimize` method now supports the ``jacobian`` boolean argument to enable change-of-variables adjustments.
     When enabled, the Maximum a posteriori estimate (MAP) is returned, rather than the MLE.

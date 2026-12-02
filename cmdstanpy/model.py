@@ -321,7 +321,7 @@ class CmdStanModel:
 
         :param jacobian: Whether or not to use the Jacobian adjustment for
             constrained variables in optimization. By default this is false,
-            meaning optimization yields the Maximum Likehood Estimate (MLE).
+            meaning optimization yields the Maximum Likelihood Estimate (MLE).
             Setting it to true yields the Maximum A Posteriori Estimate (MAP).
 
         :param seed: The seed for random number generator. Must be an integer
@@ -529,7 +529,7 @@ class CmdStanModel:
         upon session exit.
 
         Output files are either written to a temporary directory or to the
-        specified output directory.  Ouput filenames correspond to the template
+        specified output directory.  Output filenames correspond to the template
         '<model_name>-<YYYYMMDDHHMM>' plus additional bits to identify which
         output file it corresponds to. CmdStan output will suffix with
         '_<chain_id>.csv' if there is more than one chain, and simply'.csv'
@@ -1005,7 +1005,7 @@ class CmdStanModel:
         or to a temporary directory which is deleted upon session exit.
 
         Output files are either written to a temporary directory or to the
-        specified output directory.  Ouput filenames correspond to the template
+        specified output directory.  Output filenames correspond to the template
         '<model_name>-<YYYYMMDDHHMM>' plus additional bits to identify which
         output file it corresponds to. CmdStan output will suffix with
         '_<chain_id>.csv' if there is more than one chain, and simply'.csv'
