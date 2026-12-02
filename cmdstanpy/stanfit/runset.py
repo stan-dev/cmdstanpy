@@ -5,6 +5,7 @@ such as file locations
 
 import os
 import re
+import shutil
 import tempfile
 from datetime import datetime
 
@@ -110,6 +111,25 @@ class RunSet:
             self._config_files = [
                 accompanying_json(self._csv_files[0], "config")
             ]
+
+        self._keep_data_file()
+
+    def _keep_data_file(self) -> None:
+        """
+        If the data was passed as a dict, cmdstanpy wrote it to a temporary
+        JSON file which is deleted after the run. Copy it next to the output
+        files instead, so that CmdStan's config file records a path which
+        still exists and the fit object can read the data back later.
+        """
+        data = self._args.data
+        if not isinstance(data, str):
+            return
+        tmpdir = os.path.realpath(_TMPDIR)
+        if os.path.dirname(os.path.realpath(data)) != tmpdir:
+            return  # a file the user passed in; leave it where it is
+        kept = self.gen_file_name(".json", extra="data")
+        shutil.copyfile(data, kept)
+        self._args.data = kept
 
     def __repr__(self) -> str:
         lines = [
