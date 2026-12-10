@@ -41,7 +41,7 @@ if os.environ.get('READTHEDOCS', False):
 
     version = os.environ.get('READTHEDOCS_VERSION', 'v' + cmdstanpy.__version__)
 
-    conda_path = os.environ.get('CONDA_ENVS_PATH', '/home/docs/checkouts/readthedocs.org/user_builds/cmdstanpy/conda/')
+    conda_path = os.environ.get('CONDA_ENVS_PATH', '/home/docs/checkouts/readthedocs.org/user_builds/cmdstanpy/conda') + '/'
 
     
     cmdstanpy.set_cmdstan_path(
