@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API Reference &#8212; CmdStanPy 2.0.0rc1 documentation</title>
+    <title>API Reference &#8212; CmdStanPy 2.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="_static/documentation_options.js?v=f2943afd"></script>
+    <script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <link rel="prev" title="Advanced Topic: Using External C++ Functions" href="users-guide/examples/Using%20External%20C%2B%2B.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0rc1" />
+  <meta name="docsearch:version" content="2.0.0" />
   </head>
   
   
@@ -125,7 +125,7 @@
     <img src="_static/logo_tm.png" class="logo__image only-dark pst-js-only" alt="CmdStanPy - Home"/>
   
   
-    <p class="title logo__title">CmdStanPy v2.0.0rc1</p>
+    <p class="title logo__title">CmdStanPy v2.0.0</p>
   
 </a></div>
     
@@ -428,7 +428,7 @@ does not guarantee either stability and backwards compatibility.</p>
 </dd>
 <dt><a class="reference internal" href="#cmdstanpy.CmdStanModel.laplace_sample" title="cmdstanpy.CmdStanModel.laplace_sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">laplace_sample()</span></code></a></dt><dd><p>draw from a Laplace approximatation centered at the posterior mode found by <code class="docutils literal notranslate"><span class="pre">optimize</span></code>.</p>
 </dd>
-<dt><a class="reference internal" href="#cmdstanpy.CmdStanModel.pathfinder" title="cmdstanpy.CmdStanModel.pathfinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pathfinder()</span></code></a></dt><dd><p>runs the Pathfinder variational inference parameters to recieve approximate draws from the posterior.</p>
+<dt><a class="reference internal" href="#cmdstanpy.CmdStanModel.pathfinder" title="cmdstanpy.CmdStanModel.pathfinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pathfinder()</span></code></a></dt><dd><p>runs the Pathfinder variational inference parameters to receive approximate draws from the posterior.</p>
 </dd>
 <dt><a class="reference internal" href="#cmdstanpy.CmdStanModel.variational" title="cmdstanpy.CmdStanModel.variational"><code class="xref py py-meth docutils literal notranslate"><span class="pre">variational()</span></code></a></dt><dd><p>run CmdStan’s automatic differentiation variational inference (ADVI) algorithm to approximate the posterior distribution.</p>
 </dd>
@@ -551,7 +551,7 @@ and the paths to the generate method output CSV and console files.
 The output files are written either to a specified output directory
 or to a temporary directory which is deleted upon session exit.</p>
 <p>Output files are either written to a temporary directory or to the
-specified output directory.  Ouput filenames correspond to the template
+specified output directory.  Output filenames correspond to the template
 ‘&lt;model_name&gt;-&lt;YYYYMMDDHHMM&gt;’ plus additional bits to identify which
 output file it corresponds to. CmdStan output will suffix with
 ‘_&lt;chain_id&gt;.csv’ if there is more than one chain, and simply’.csv’
@@ -739,7 +739,7 @@ either as a dictionary with entries matching the data variables,
 or as the path of a data file in JSON or Rdump format.</p></li>
 <li><p><strong>jacobian</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Whether or not to use the Jacobian adjustment for
 constrained variables in optimization. By default this is false,
-meaning optimization yields the Maximum Likehood Estimate (MLE).
+meaning optimization yields the Maximum Likelihood Estimate (MLE).
 Setting it to true yields the Maximum A Posteriori Estimate (MAP).</p></li>
 <li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – The seed for random number generator. Must be an integer
 between 0 and 2^32 - 1. If unspecified,
@@ -927,7 +927,7 @@ console outputs, if any. The output files are written either to a
 specified output directory or to a temporary directory which is deleted
 upon session exit.</p>
 <p>Output files are either written to a temporary directory or to the
-specified output directory.  Ouput filenames correspond to the template
+specified output directory.  Output filenames correspond to the template
 ‘&lt;model_name&gt;-&lt;YYYYMMDDHHMM&gt;’ plus additional bits to identify which
 output file it corresponds to. CmdStan output will suffix with
 ‘_&lt;chain_id&gt;.csv’ if there is more than one chain, and simply’.csv’
@@ -1390,7 +1390,7 @@ then the warmup draws are included.  Default value is <code class="docutils lite
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.9.0)"><em>Dataset</em></a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><em>Dataset</em></a></p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -1459,7 +1459,7 @@ has shape ( draws * chains, size(dim 1), …, size(dim N))</p></li>
 <p>For example, if the Stan program variable <code class="docutils literal notranslate"><span class="pre">theta</span></code> is a 3x3 matrix,
 and the sample consists of 4 chains with 1000 post-warmup draws,
 this function will return a numpy.ndarray with shape (4000,3,3).</p>
-<p>This functionaltiy is also available via a shortcut using <code class="docutils literal notranslate"><span class="pre">.</span></code> -
+<p>This functionality is also available via a shortcut using <code class="docutils literal notranslate"><span class="pre">.</span></code> -
 writing <code class="docutils literal notranslate"><span class="pre">fit.a</span></code> is a synonym for <code class="docutils literal notranslate"><span class="pre">fit.stan_variable(&quot;a&quot;)</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1861,7 +1861,7 @@ of shape (draws, parameters).</p>
 <dd class="field-odd"><p><strong>vars</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – optional list of variable names.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.9.0)"><em>Dataset</em></a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><em>Dataset</em></a></p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -2413,7 +2413,7 @@ then the warmup draws are included.  Default value is <code class="docutils lite
 <dt class="sig sig-object py" id="cmdstanpy.CmdStanGQ.draws_xr">
 <span class="sig-name descname"><span class="pre">draws_xr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_warmup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_sample</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NoReturn" title="(in Python v3.15)"><span class="pre">NoReturn</span></a></span></span><a class="reference internal" href="_modules/cmdstanpy/stanfit/gq.html#CmdStanGQ.draws_xr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cmdstanpy.CmdStanGQ.draws_xr" title="Link to this definition">#</a></dt>
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">draws_xr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_warmup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_sample</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.9.0)"><span class="pre">Dataset</span></a></span></span></dt>
+<span class="sig-name descname"><span class="pre">draws_xr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vars</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_warmup</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inc_sample</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><span class="pre">Dataset</span></a></span></span></dt>
 <dd><p>Returns the generated quantities draws as a xarray Dataset.</p>
 <p>This method can only be called when the underlying fit was made
 through sampling, it cannot be used on MLE or VB outputs.</p>
@@ -2478,7 +2478,7 @@ has shape ( draws * chains, size(dim 1), …, size(dim N))</p></li>
 <p>For example, if the Stan program variable <code class="docutils literal notranslate"><span class="pre">theta</span></code> is a 3x3 matrix,
 and the sample consists of 4 chains with 1000 post-warmup draws,
 this function will return a numpy.ndarray with shape (4000,3,3).</p>
-<p>This functionaltiy is also available via a shortcut using <code class="docutils literal notranslate"><span class="pre">.</span></code> -
+<p>This functionality is also available via a shortcut using <code class="docutils literal notranslate"><span class="pre">.</span></code> -
 writing <code class="docutils literal notranslate"><span class="pre">fit.a</span></code> is a synonym for <code class="docutils literal notranslate"><span class="pre">fit.stan_variable(&quot;a&quot;)</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2588,7 +2588,7 @@ back to the file or prints for inspection</p>
 than printing it. By default False</p></li>
 <li><p><strong>canonicalize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Whether or not the compiler should ‘canonicalize’
 the Stan model, removing things like deprecated syntax. Default is
-False. If True, all canonicalizations are run. If it is a list of
+False. If True, all canonicalization are run. If it is a list of
 strings, those options are passed to stanc (new in Stan 2.29)</p></li>
 <li><p><strong>max_line_length</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Set the wrapping point for the formatter. The
 default value is 78, which wraps most lines by the 80th character.</p></li>
@@ -2682,7 +2682,7 @@ one if none is found.</p></li>
 <li><p><strong>progress</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Boolean value; when <code class="docutils literal notranslate"><span class="pre">True</span></code>, show a progress bar for
 downloading and unpacking CmdStan.  Default is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>verbose</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Boolean value; when <code class="docutils literal notranslate"><span class="pre">True</span></code>, show console output from all
-intallation steps, i.e., download, build, and test CmdStan release.
+installation steps, i.e., download, build, and test CmdStan release.
 Default is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>cores</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Integer, number of cores to use in the <code class="docutils literal notranslate"><span class="pre">make</span></code> command.
 Default is 1 core.</p></li>
@@ -2756,7 +2756,7 @@ Default is 1 core.</p></li>
 <dd><p>Parses version string out of CmdStan makefile variable CMDSTAN_VERSION,
 returns Tuple(Major, minor).</p>
 <p>If CmdStan installation is not found or cannot parse version from makefile
-logs warning and returns None.  Lenient behavoir required for CI tests,
+logs warning and returns None.  Lenient behavior required for CI tests,
 per comment:
 <a class="github reference external" href="https://github.com/stan-dev/cmdstanpy/pull/321#issuecomment-733817554">stan-dev/cmdstanpy#321</a></p>
 <dl class="field-list simple">
@@ -2849,7 +2849,7 @@ or any collection compatible with <a class="reference external" href="https://nu
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – File path for the created json. Will be overwritten if
 already in existence.</p></li>
 <li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em>) – A mapping from strings to values. This can be a dictionary
-or something more exotic like an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a>. This will be
+or something more exotic like an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a>. This will be
 copied before type conversion, not modified</p></li>
 </ul>
 </dd>

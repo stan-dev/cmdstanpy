@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cmdstanpy.utils.cmdstan &#8212; CmdStanPy 2.0.0rc1 documentation</title>
+    <title>cmdstanpy.utils.cmdstan &#8212; CmdStanPy 2.0.0 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=f2943afd"></script>
+    <script src="../../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0rc1" />
+  <meta name="docsearch:version" content="2.0.0" />
   </head>
   
   
@@ -122,7 +122,7 @@
     <img src="../../../_static/logo_tm.png" class="logo__image only-dark pst-js-only" alt="CmdStanPy - Home"/>
   
   
-    <p class="title logo__title">CmdStanPy v2.0.0rc1</p>
+    <p class="title logo__title">CmdStanPy v2.0.0</p>
   
 </a></div>
     
@@ -555,7 +555,7 @@
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;No CmdStan directory, path </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s1"> does not exist.&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s1">&#39;makefile&#39;</span><span class="p">)):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;CmdStan installataion missing makefile, path </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s1"> is invalid.&#39;</span>
+            <span class="sa">f</span><span class="s1">&#39;CmdStan installation missing makefile, path </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s1"> is invalid.&#39;</span>
             <span class="s1">&#39; You may wish to re-install cmdstan by running command &#39;</span>
             <span class="s1">&#39;&quot;install_cmdstan --overwrite&quot;, or Python code &#39;</span>
             <span class="s1">&#39;&quot;import cmdstanpy; cmdstanpy.install_cmdstan(overwrite=True)&quot;&#39;</span>
@@ -634,7 +634,7 @@
 <span class="sd">    returns Tuple(Major, minor).</span>
 
 <span class="sd">    If CmdStan installation is not found or cannot parse version from makefile</span>
-<span class="sd">    logs warning and returns None.  Lenient behavoir required for CI tests,</span>
+<span class="sd">    logs warning and returns None.  Lenient behavior required for CI tests,</span>
 <span class="sd">    per comment:</span>
 <span class="sd">    https://github.com/stan-dev/cmdstanpy/pull/321#issuecomment-733817554</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -1031,7 +1031,7 @@
 <span class="sd">        downloading and unpacking CmdStan.  Default is ``False``.</span>
 
 <span class="sd">    :param verbose: Boolean value; when ``True``, show console output from all</span>
-<span class="sd">        intallation steps, i.e., download, build, and test CmdStan release.</span>
+<span class="sd">        installation steps, i.e., download, build, and test CmdStan release.</span>
 <span class="sd">        Default is ``False``.</span>
 <span class="sd">    :param cores: Integer, number of cores to use in the ``make`` command.</span>
 <span class="sd">        Default is 1 core.</span>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>What’s New &#8212; CmdStanPy 2.0.0rc1 documentation</title>
+    <title>What’s New &#8212; CmdStanPy 2.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="_static/documentation_options.js?v=f2943afd"></script>
+    <script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <link rel="prev" title="Internal API Reference" href="internal_api.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0rc1" />
+  <meta name="docsearch:version" content="2.0.0" />
   </head>
   
   
@@ -125,7 +125,7 @@
     <img src="_static/logo_tm.png" class="logo__image only-dark pst-js-only" alt="CmdStanPy - Home"/>
   
   
-    <p class="title logo__title">CmdStanPy v2.0.0rc1</p>
+    <p class="title logo__title">CmdStanPy v2.0.0</p>
   
 </a></div>
     
@@ -411,28 +411,26 @@
 <section id="cmdstanpy-2-0-0">
 <h2>CmdStanPy 2.0.0<a class="headerlink" href="#cmdstanpy-2-0-0" title="Link to this heading">#</a></h2>
 <blockquote>
-<div><ul>
+<div><ul class="simple">
 <li><p>CmdStanPy now has a minimum supported CmdStan version, which will always be
 at least one year old at the time of a new release. For 2.0.0, this is
 <strong>CmdStan 2.37.0</strong>.</p></li>
 <li><p>The oldest supported Python version is now <strong>Python 3.10</strong>. Pydantic is now
 required as a dependency.</p></li>
 <li><p>Added support for newer RTools versions.</p></li>
-<li><p>Overhauled the internals of the StanFit objects.
-- These leverage additional output files in newer CmdStan versions, which</p>
-<blockquote>
-<div><p>have led to some changes when loading a saved fit from disk – <code class="docutils literal notranslate"><span class="pre">from_csv</span></code>
-is deprecated in favor of <code class="docutils literal notranslate"><span class="pre">from_output_files</span></code>.</p>
-</div></blockquote>
+<li><p>Overhauled the internals of the StanFit objects.</p>
+<ul>
+<li><p>These leverage additional output files in newer CmdStan versions, which
+have led to some changes when loading a saved fit from disk – <code class="docutils literal notranslate"><span class="pre">from_csv</span></code>
+is deprecated in favor of <code class="docutils literal notranslate"><span class="pre">from_output_files</span></code>.</p></li>
+</ul>
 </li>
-<li><p>Removed all previously deprecated features:
-- The <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel" title="cmdstanpy.CmdStanModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CmdStanModel</span></code></a> class no longer supports cases where there is not</p>
-<blockquote>
-<div><p>a compiled model. In practical terms, this changed the signature of the
+<li><p>Removed all previously deprecated features:</p>
+<ul>
+<li><p>The <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel" title="cmdstanpy.CmdStanModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CmdStanModel</span></code></a> class no longer supports cases where there is not
+a compiled model. In practical terms, this changed the signature of the
 constructor (<cite>stan_file</cite> is now the first argument) and removed
-<code class="docutils literal notranslate"><span class="pre">.compile()</span></code>.</p>
-</div></blockquote>
-<ul class="simple">
+<code class="docutils literal notranslate"><span class="pre">.compile()</span></code>.</p></li>
 <li><p>Several argument names were renamed, and most arguments to
 <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel" title="cmdstanpy.CmdStanModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">CmdStanModel</span></code></a> methods can no longer be passed positionally.</p></li>
 </ul>
@@ -473,7 +471,7 @@ constructor (<cite>stan_file</cite> is now the first argument) and removed
 <li><p>Cleaned up TQDM usage</p></li>
 <li><p>Removed support for Python 3.8</p></li>
 <li><p>Deprecated supplying an initial <code class="docutils literal notranslate"><span class="pre">metric</span></code> argument to <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel.sample" title="cmdstanpy.CmdStanModel.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample()</span></code></a> and the <code class="docutils literal notranslate"><span class="pre">metric</span></code> property on <a class="reference internal" href="api.html#cmdstanpy.CmdStanMCMC" title="cmdstanpy.CmdStanMCMC"><code class="xref py py-class docutils literal notranslate"><span class="pre">CmdStanMCMC</span></code></a>. Both have been renamed to <code class="docutils literal notranslate"><span class="pre">inv_metric</span></code></p></li>
-<li><p>Improved compability with Stan 2.37</p></li>
+<li><p>Improved compatibility with Stan 2.37</p></li>
 <li><p>Return codes from failing subprocess are now reported unchanged</p></li>
 </ul>
 </div></blockquote>
@@ -531,7 +529,7 @@ The new function <a class="reference internal" href="api.html#cmdstanpy.format_s
 <ul class="simple">
 <li><p><strong>New functionality</strong></p>
 <ul>
-<li><p>The Pathfinder algorithm (available in CmdStan 2.33+) is now availble as <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel.pathfinder" title="cmdstanpy.CmdStanModel.pathfinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CmdStanModel.pathfinder()</span></code></a>.</p></li>
+<li><p>The Pathfinder algorithm (available in CmdStan 2.33+) is now available as <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel.pathfinder" title="cmdstanpy.CmdStanModel.pathfinder"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CmdStanModel.pathfinder()</span></code></a>.</p></li>
 <li><p>Laplace approximations (available in CmdStan 2.32+) are now available as <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel.laplace_sample" title="cmdstanpy.CmdStanModel.laplace_sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CmdStanModel.laplace_sample()</span></code></a>.</p></li>
 <li><p>The <a class="reference internal" href="api.html#cmdstanpy.CmdStanModel.optimize" title="cmdstanpy.CmdStanModel.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CmdStanModel.optimize()</span></code></a> method now supports the <code class="docutils literal notranslate"><span class="pre">jacobian</span></code> boolean argument to enable change-of-variables adjustments.
 When enabled, the Maximum a posteriori estimate (MAP) is returned, rather than the MLE.</p></li>

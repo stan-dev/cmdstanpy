@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>“Hello, World!” &#8212; CmdStanPy 2.0.0rc1 documentation</title>
+    <title>“Hello, World!” &#8212; CmdStanPy 2.0.0 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../_static/documentation_options.js?v=f2943afd"></script>
+    <script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <link rel="prev" title="Overview" href="overview.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0rc1" />
+  <meta name="docsearch:version" content="2.0.0" />
   </head>
   
   
@@ -125,7 +125,7 @@
     <img src="../_static/logo_tm.png" class="logo__image only-dark pst-js-only" alt="CmdStanPy - Home"/>
   
   
-    <p class="title logo__title">CmdStanPy v2.0.0rc1</p>
+    <p class="title logo__title">CmdStanPy v2.0.0</p>
   
 </a></div>
     
@@ -553,13 +553,13 @@ which by convention end in <code class="docutils literal notranslate"><span clas
 </ul>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="go"># access model variable by name</span>
 <span class="gp">In [9]: </span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">stan_variable</span><span class="p">(</span><span class="s1">&#39;theta&#39;</span><span class="p">))</span>
-<span class="go">[0.05131285 0.04448098 0.06863988 ... 0.30470334 0.30594215 0.09989178]</span>
+<span class="go">[0.18387231 0.36099631 0.44220679 ... 0.16406902 0.36679546 0.31980054]</span>
 
 <span class="gp">In [10]: </span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">draws_pd</span><span class="p">(</span><span class="s1">&#39;theta&#39;</span><span class="p">)[:</span><span class="mi">3</span><span class="p">])</span>
 <span class="go">      theta</span>
-<span class="go">0  0.051313</span>
-<span class="go">1  0.044481</span>
-<span class="go">2  0.068640</span>
+<span class="go">0  0.183872</span>
+<span class="go">1  0.360996</span>
+<span class="go">2  0.442207</span>
 
 <span class="gp">In [11]: </span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">draws_xr</span><span class="p">(</span><span class="s1">&#39;theta&#39;</span><span class="p">))</span>
 <span class="go">&lt;xarray.Dataset&gt; Size: 40kB</span>
@@ -568,7 +568,7 @@ which by convention end in <code class="docutils literal notranslate"><span clas
 <span class="go">  * draw     (draw) int64 8kB 0 1 2 3 4 5 6 7 ... 993 994 995 996 997 998 999</span>
 <span class="go">  * chain    (chain) int64 32B 1 2 3 4</span>
 <span class="go">Data variables:</span>
-<span class="go">    theta    (chain, draw) float64 32kB 0.05131 0.04448 ... 0.3059 0.09989</span>
+<span class="go">    theta    (chain, draw) float64 32kB 0.1839 0.361 0.4422 ... 0.3668 0.3198</span>
 <span class="go">Attributes:</span>
 <span class="go">    stan_version:        2.40.0</span>
 <span class="go">    model:               bernoulli_model</span>
@@ -599,17 +599,17 @@ which by convention end in <code class="docutils literal notranslate"><span clas
 <span class="gp">In [15]: </span><span class="n">fit</span><span class="o">.</span><span class="n">draws_pd</span><span class="p">()</span>
 <span class="gh">Out[15]: </span>
 <span class="go">      chain__  iter__  draw__  ...  divergent__   energy__     theta</span>
-<span class="go">0         1.0     1.0     1.0  ...          0.0   9.599905  0.051313</span>
-<span class="go">1         1.0     2.0     2.0  ...          0.0   9.902889  0.044481</span>
-<span class="go">2         1.0     3.0     3.0  ...          0.0   9.676634  0.068640</span>
-<span class="go">3         1.0     4.0     4.0  ...          0.0   8.675290  0.086738</span>
-<span class="go">4         1.0     5.0     5.0  ...          0.0  12.634457  0.015986</span>
+<span class="go">0         1.0     1.0     1.0  ...          0.0   7.303575  0.183872</span>
+<span class="go">1         1.0     2.0     2.0  ...          0.0   7.377764  0.360996</span>
+<span class="go">2         1.0     3.0     3.0  ...          0.0   7.776292  0.442207</span>
+<span class="go">3         1.0     4.0     4.0  ...          0.0   9.151505  0.232566</span>
+<span class="go">4         1.0     5.0     5.0  ...          0.0  10.062677  0.604455</span>
 <span class="go">...       ...     ...     ...  ...          ...        ...       ...</span>
-<span class="go">3995      4.0   996.0  3996.0  ...          0.0   8.909313  0.222197</span>
-<span class="go">3996      4.0   997.0  3997.0  ...          0.0   6.791522  0.264517</span>
-<span class="go">3997      4.0   998.0  3998.0  ...          0.0   6.837650  0.304703</span>
-<span class="go">3998      4.0   999.0  3999.0  ...          0.0   6.865033  0.305942</span>
-<span class="go">3999      4.0  1000.0  4000.0  ...          0.0   8.789533  0.099892</span>
+<span class="go">3995      4.0   996.0  3996.0  ...          0.0   7.560634  0.425662</span>
+<span class="go">3996      4.0   997.0  3997.0  ...          0.0   7.994778  0.453070</span>
+<span class="go">3997      4.0   998.0  3998.0  ...          0.0   8.834782  0.164069</span>
+<span class="go">3998      4.0   999.0  3999.0  ...          0.0   7.870044  0.366795</span>
+<span class="go">3999      4.0  1000.0  4000.0  ...          0.0   7.064697  0.319801</span>
 
 <span class="go">[4000 rows x 11 columns]</span>
 </pre></div>
@@ -621,13 +621,13 @@ access to the the per-chain HMC tuning parameters from the NUTS-HMC adaptive sam
 <span class="go">diag_e</span>
 
 <span class="gp">In [17]: </span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">inv_metric</span><span class="p">)</span>
-<span class="go">[[0.56968173]</span>
-<span class="go"> [0.60109924]</span>
-<span class="go"> [0.44977482]</span>
-<span class="go"> [0.54399188]]</span>
+<span class="go">[[0.49140531]</span>
+<span class="go"> [0.61075174]</span>
+<span class="go"> [0.41205384]</span>
+<span class="go"> [0.50358368]]</span>
 
 <span class="gp">In [18]: </span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">step_size</span><span class="p">)</span>
-<span class="go">[0.85008274 0.92639555 1.0580453  0.94006019]</span>
+<span class="go">[1.0479002  0.95536991 1.0377817  0.9099376 ]</span>
 </pre></div>
 </div>
 <p>The CmdStanMCMC object also provides access to metadata about the model and the sampler run.</p>
@@ -648,8 +648,8 @@ all model parameters and quantities of interest in a pandas.DataFrame:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [20]: </span><span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 <span class="gh">Out[20]: </span>
 <span class="go">           Mean      MCSE    StdDev  ...  ESS_tail  ESS_bulk/s    R_hat</span>
-<span class="go">lp__  -7.287230  0.021945  0.767259  ...   1405.07     48068.9  1.00153</span>
-<span class="go">theta  0.249416  0.003273  0.119879  ...   1276.47     33791.2  1.00295</span>
+<span class="go">lp__  -7.297730  0.023215  0.806943  ...   1310.61     74955.8  1.00135</span>
+<span class="go">theta  0.246893  0.003295  0.120525  ...   1144.76     59903.2  1.00124</span>
 
 <span class="go">[2 rows x 11 columns]</span>
 </pre></div>

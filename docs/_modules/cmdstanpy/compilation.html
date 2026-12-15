@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cmdstanpy.compilation &#8212; CmdStanPy 2.0.0rc1 documentation</title>
+    <title>cmdstanpy.compilation &#8212; CmdStanPy 2.0.0 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../_static/documentation_options.js?v=f2943afd"></script>
+    <script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0rc1" />
+  <meta name="docsearch:version" content="2.0.0" />
   </head>
   
   
@@ -122,7 +122,7 @@
     <img src="../../_static/logo_tm.png" class="logo__image only-dark pst-js-only" alt="CmdStanPy - Home"/>
   
   
-    <p class="title logo__title">CmdStanPy v2.0.0rc1</p>
+    <p class="title logo__title">CmdStanPy v2.0.0</p>
   
 </a></div>
     
@@ -858,7 +858,7 @@
 <span class="sd">        than printing it. By default False</span>
 <span class="sd">    :param canonicalize: Whether or not the compiler should &#39;canonicalize&#39;</span>
 <span class="sd">        the Stan model, removing things like deprecated syntax. Default is</span>
-<span class="sd">        False. If True, all canonicalizations are run. If it is a list of</span>
+<span class="sd">        False. If True, all canonicalization are run. If it is a list of</span>
 <span class="sd">        strings, those options are passed to stanc (new in Stan 2.29)</span>
 <span class="sd">    :param max_line_length: Set the wrapping point for the formatter. The</span>
 <span class="sd">        default value is 78, which wraps most lines by the 80th character.</span>
@@ -929,6 +929,10 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 
+    <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Stanc formatting failed for &#39;</span><span class="si">{</span><span class="n">stan_file</span><span class="si">}</span><span class="s2">&#39;. Console:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">stderr</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Stanc formatting failed&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
 
