@@ -204,6 +204,30 @@ def test_munge_cmdstan_versions() -> None:
         assert get_latest_cmdstan(tdir) == 'cmdstan-2.22.0'
 
 
+def test_get_latest_cmdstan_ignores_other_names() -> None:
+    def latest(*names: str) -> str | None:
+        with tempfile.TemporaryDirectory(
+            prefix="cmdstan_tests", dir=_TMPDIR
+        ) as tdir:
+            for name in names:
+                os.makedirs(os.path.join(tdir, name))
+            return get_latest_cmdstan(tdir)
+
+    assert latest('cmdstan-2.36.0', 'cmdstan-2.37.0-backup') == 'cmdstan-2.36.0'
+    assert latest('cmdstan-develop', 'cmdstan-master') is None
+    assert (
+        latest('cmdstan-2.37.0', 'cmdstan-2.37.1-rc1', 'cmdstan-2.37.1-rc2')
+        == 'cmdstan-2.37.1-rc2'
+    )
+    assert (
+        latest('cmdstan-2.37.1-rc2', 'cmdstan-2.37.1', 'cmdstan-2.37.0')
+        == 'cmdstan-2.37.1'
+    )
+    assert latest('cmdstan-2.9.0', 'cmdstan-2.10.0') == 'cmdstan-2.10.0'
+    # a single installation is returned whatever its name
+    assert latest('cmdstan-develop') == 'cmdstan-develop'
+
+
 def test_cmdstan_version_before() -> None:
     cmdstan_path()  # sets os.environ['CMDSTAN']
     assert cmdstan_version_before(99, 99)
