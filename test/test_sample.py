@@ -17,6 +17,7 @@ from test import check_present, raises_nested, without_import
 from time import time
 
 import numpy as np
+import pandas as pd
 import pytest
 
 import cmdstanpy.stanfit
@@ -2558,3 +2559,81 @@ def test_config_output() -> None:
     assert all(
         os.path.exists(cf) for cf in fit_one_chain.config_files  # type: ignore
     )
+
+
+def test_summary_vars() -> None:
+    stan = os.path.join(DATAFILES_PATH, 'bernoulli.stan')
+    jdata = os.path.join(DATAFILES_PATH, 'bernoulli.data.json')
+    model = CmdStanModel(stan_file=stan)
+    fit = model.sample(data=jdata, chains=2, seed=12345, iter_sampling=200)
+    full = fit.summary()
+
+    summary = fit.summary(vars='theta')
+    assert list(summary.index) == ['theta']
+    assert summary.index.name is None
+    pd.testing.assert_frame_equal(summary, full.loc[['theta']])
+
+    # rows follow the order of vars, duplicates are dropped
+    summary = fit.summary(vars=['theta', 'lp__', 'theta'])
+    assert list(summary.index) == ['theta', 'lp__']
+    pd.testing.assert_frame_equal(summary, full.loc[['theta', 'lp__']])
+
+    # sampler diagnostics can be requested, other arguments still apply
+    summary = fit.summary(vars='stepsize__', percentiles=[10, 90])
+    assert list(summary.index) == ['stepsize__']
+    assert '10%' in summary.columns and '90%' in summary.columns
+    assert '50%' not in summary.columns
+
+    assert fit.summary(vars=[]).empty
+
+    with pytest.raises(ValueError, match='Unknown variable: eta'):
+        fit.summary(vars=['theta', 'eta'])
+    with pytest.raises(ValueError, match=r'Unknown variable: theta\[1\]'):
+        fit.summary(vars='theta[1]')
+
+
+def test_summary_vars_fixed_param() -> None:
+    stan = os.path.join(DATAFILES_PATH, 'bernoulli.stan')
+    jdata = os.path.join(DATAFILES_PATH, 'bernoulli.data.json')
+    model = CmdStanModel(stan_file=stan)
+    fit = model.sample(
+        data=jdata, chains=1, iter_sampling=20, fixed_param=True, seed=1
+    )
+    summary = fit.summary(vars='theta')
+    assert list(summary.index) == ['theta']
+    pd.testing.assert_frame_equal(summary, fit.summary().loc[['theta']])
+
+
+def test_summary_vars_containers() -> None:
+    stan = os.path.join(DATAFILES_PATH, 'container_vars.stan')
+    model = CmdStanModel(stan_file=stan)
+    fit = model.sample(chains=1, iter_sampling=20, seed=1)
+    full = fit.summary()
+
+    # container variables expand to all elements, in output file order
+    summary = fit.summary(vars='v_matrix')
+    assert list(summary.index) == [
+        f'v_matrix[{i},{j}]' for j in (1, 2, 3) for i in (1, 2)
+    ]
+    pd.testing.assert_frame_equal(summary, full.loc[summary.index])
+
+    summary = fit.summary(vars=['v_real', 'v_2d_arr'])
+    assert list(summary.index) == ['v_real'] + [
+        f'v_2d_arr[{i},{j}]' for j in (1, 2, 3) for i in (1, 2)
+    ]
+    pd.testing.assert_frame_equal(summary, full.loc[summary.index])
+
+
+def test_summary_vars_complex() -> None:
+    stan = os.path.join(DATAFILES_PATH, 'complex_var.stan')
+    model = CmdStanModel(stan_file=stan)
+    fit = model.sample(chains=1, iter_sampling=10, seed=1)
+
+    summary = fit.summary(vars='z')
+    assert list(summary.index) == ['z[real]', 'z[imag]']
+
+    summary = fit.summary(vars='zs')
+    assert len(summary.index) == 12
+    assert all(name.startswith('zs[') for name in summary.index)
+    both = fit.summary(vars=['z', 'zs'])
+    pd.testing.assert_frame_equal(summary, both.loc[summary.index])
