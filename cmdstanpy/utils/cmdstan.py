@@ -3,8 +3,10 @@ Utilities for finding and installing CmdStan
 """
 
 import logging
+import math
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -102,6 +104,10 @@ def validate_dir(install_dir: str) -> None:
             ) from e
 
 
+# CmdStan release names: "<maj>.<min>.<patch>" with an optional "-rc<num>"
+_CMDSTAN_VERSION = re.compile(r'^(\d+)\.(\d+)\.(\d+)(?:-rc(\d+))?$')
+
+
 def get_latest_cmdstan(cmdstan_dir: str) -> str | None:
     """
     Given a valid directory path, find all installed CmdStan versions
@@ -111,6 +117,8 @@ def get_latest_cmdstan(cmdstan_dir: str) -> str | None:
     function `install_cmdstan`, and therefore dirnames have format
     "cmdstan-<maj>.<min>.<patch>" or "cmdstan-<maj>.<min>.<patch>-rc<num>",
     which is CmdStan release practice as of v 2.24.
+    When there is more than one installation, directories whose names
+    do not follow this format are ignored, and None is returned if none do.
     """
     versions = [
         name[8:]
@@ -122,28 +130,19 @@ def get_latest_cmdstan(cmdstan_dir: str) -> str | None:
         return None
     if len(versions) == 1:
         return 'cmdstan-' + versions[0]
-    # we can only compare numeric versions
-    versions = [v for v in versions if v[0].isdigit() and v.count('.') == 2]
-    # munge rc for sort, e.g. 2.25.0-rc1 -> 2.25.-99
-    for i in range(len(versions)):  # # pylint: disable=C0200
-        if '-rc' in versions[i]:
-            comps = versions[i].split('-rc')
-            mmp = comps[0].split('.')
-            rc_num = comps[1]
-            patch = str(int(rc_num) - 100)
-            versions[i] = '.'.join([mmp[0], mmp[1], patch])
-
-    versions.sort(key=lambda s: list(map(int, s.split('.'))))
-    latest = versions[len(versions) - 1]
-
-    # unmunge as needed
-    mmp = latest.split('.')
-    if int(mmp[2]) < 0:
-        rc_num = str(int(mmp[2]) + 100)
-        mmp[2] = "0-rc" + rc_num
-        latest = '.'.join(mmp)
-
-    return 'cmdstan-' + latest
+    # a release sorts after its release candidates,
+    # e.g. 2.37.1 > 2.37.1-rc2 > 2.37.1-rc1 > 2.37.0
+    keyed: list[tuple[tuple[int, int, int, float], str]] = []
+    for version in versions:
+        match = _CMDSTAN_VERSION.match(version)
+        if match is None:
+            continue
+        major, minor, patch, rc = match.groups()
+        rc_num = int(rc) if rc is not None else math.inf
+        keyed.append(((int(major), int(minor), int(patch), rc_num), version))
+    if not keyed:
+        return None
+    return 'cmdstan-' + max(keyed)[1]
 
 
 def validate_cmdstan_path(path: str) -> None:
