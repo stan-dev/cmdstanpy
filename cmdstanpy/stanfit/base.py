@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import os
+import re
 import shutil
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -33,6 +35,8 @@ class StanFit(Generic[MethodT]):
     # Attributes naming output files; each holds a path, an optional path,
     # or a list of paths. ``save_output_files`` moves every named file.
     _FILE_ATTRS: ClassVar[tuple[str, ...]] = ()
+
+    _data: dict[str, Any] | None = field(default=None, init=False, repr=False)
 
     def _assemble(self) -> None:
         """Load lazily-parsed outputs from the output files."""
@@ -73,6 +77,53 @@ class StanFit(Generic[MethodT]):
                 'Available variables are '
                 + ", ".join(self.metadata.stan_vars.keys())
             ) from None
+
+    @property
+    def data(self) -> dict[str, Any] | None:
+        """
+        The input data of the run, as a dictionary read from the data JSON
+        file which CmdStan recorded in its config file, or ``None`` if the
+        model was run without data.
+
+        The file is read on first access and then cached. When the data was
+        passed as a dictionary, cmdstanpy saves it next to the output CSV
+        files, so it is also available for fits created with
+        :func:`cmdstanpy.from_csv`.
+        """
+        if self._data is None:
+            data_file = self._data_file()
+            if data_file is None:
+                return None
+            with open(data_file) as f:
+                self._data = json.load(f)
+        return self._data
+
+    def _output_csv_files(self) -> list[str]:
+        """The output CSV file(s) of this fit."""
+        raise NotImplementedError
+
+    def _data_file(self) -> str | None:
+        """
+        Path of the data JSON file recorded in the CmdStan config, or
+        ``None`` if the run had no data. If the recorded file no longer
+        exists but a file with the same name sits next to the output CSV
+        files (e.g. after ``save_output_files``), that file is used.
+        """
+        extra = self.config.model_extra or {}
+        data = extra.get('data')
+        recorded = data.get('file', '') if isinstance(data, dict) else ''
+        if not recorded:
+            return None
+        if os.path.exists(recorded):
+            return str(recorded)
+        csv_dir = os.path.dirname(self._output_csv_files()[0])
+        sibling = os.path.join(csv_dir, os.path.basename(recorded))
+        if os.path.exists(sibling):
+            return sibling
+        raise FileNotFoundError(
+            f'The data file {recorded} recorded in the CmdStan config '
+            'does not exist anymore.'
+        )
 
     @property
     def column_names(self) -> tuple[str, ...]:
@@ -134,6 +185,20 @@ class StanFit(Generic[MethodT]):
             shutil.move(src, dst)
             return os.fspath(dst)
 
+        # A data file which cmdstanpy saved next to the CSV files moves with
+        # them; a data file the user passed in stays where it is.
+        first_csv = self._output_csv_files()[0]
+        csv_prefix = re.sub(r'_\d+$', '', Path(first_csv).stem)
+        try:
+            data_file = self._data_file()
+        except FileNotFoundError:
+            data_file = None
+        if data_file is not None and (
+            os.path.dirname(data_file) != os.path.dirname(first_csv)
+            or os.path.basename(data_file) != f'{csv_prefix}_data.json'
+        ):
+            data_file = None
+
         for attr in self._FILE_ATTRS:
             val = getattr(self, attr)
             is_csv = attr in ('csv_file', 'csv_files')
@@ -143,6 +208,9 @@ class StanFit(Generic[MethodT]):
                 setattr(self, attr, [_move(f, is_csv) for f in val])
             else:
                 setattr(self, attr, _move(val, is_csv))
+
+        if data_file is not None:
+            _move(data_file, False)
 
 
 # _assemble and stan_variable remain abstract here; the concrete
@@ -169,6 +237,9 @@ class MultiChainFit(StanFit[MethodT]):
 
     def __post_init__(self) -> None:
         self._validate_configs()
+
+    def _output_csv_files(self) -> list[str]:
+        return self.csv_files
 
     @property
     def chains(self) -> int:
@@ -292,6 +363,9 @@ class SingleFileFit(StanFit[MethodT]):
     )
 
     _draws: np.ndarray = field(default_factory=lambda: np.array(()), init=False)
+
+    def _output_csv_files(self) -> list[str]:
+        return [self.csv_file]
 
     @classmethod
     def _from_files_kwargs(
