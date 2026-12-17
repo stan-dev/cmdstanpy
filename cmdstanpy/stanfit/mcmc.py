@@ -511,6 +511,7 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
         self,
         percentiles: Sequence[int] = (5, 50, 95),
         sig_figs: int = 6,
+        vars: list[str] | str | None = None,
     ) -> pd.DataFrame:
         """
         Run cmdstan/bin/stansummary over all output CSV files, assemble
@@ -531,8 +532,32 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
             by CmdStan version 2.25 or later and sampler output precision
             must equal to or greater than the requested summary precision.
 
+        :param vars: Optional name or list of names of variables to summarize.
+            Container variables are expanded to all of their elements, e.g.
+            ``vars='theta'`` for a ``vector[3] theta`` reports ``theta[1]``,
+            ``theta[2]`` and ``theta[3]``. Sampler diagnostics such as
+            ``lp__`` may also be requested.  Rows are returned in the order
+            the variables are listed.  By default, all variables are
+            summarized.
+
         :return: pandas.DataFrame
         """
+        rows: list[str] | None = None
+        include: list[str] = []
+        if vars is not None:
+            vars_list = [vars] if isinstance(vars, str) else list(vars)
+            rows = []
+            for var in dict.fromkeys(vars_list):
+                if var in self.metadata.method_vars:
+                    rows.append(var)
+                elif var in self.metadata.stan_vars:
+                    info = self.metadata.stan_vars[var]
+                    elements = self.column_names[info.start_idx : info.end_idx]
+                    rows.extend(elements)
+                    include.extend(elements)
+                else:
+                    raise ValueError(f'Unknown variable: {var}')
+
         if len(percentiles) == 0:
             raise ValueError(
                 'Invalid percentiles argument, must be ordered'
@@ -578,7 +603,11 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
             percentiles_str,
             sig_figs_str,
             csv_str,
-        ] + self.csv_files
+        ]
+        cmd += self.csv_files
+        # --include_param takes all values that follow it, so it must come
+        # after the input files
+        cmd += [f'--include_param={name}' for name in include]
         do_command(cmd, fd_out=None)
         with open(tmp_csv_path, 'rb') as fd:
             summary_data = pd.read_csv(
@@ -589,6 +618,9 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
                 comment='#',
                 float_precision='high',
             )
+        summary_data.index.name = None
+        if rows is not None:
+            return summary_data.loc[rows]
         mask = (
             [not x.endswith('__') for x in summary_data.index]
             if self._is_fixed_param
@@ -596,7 +628,6 @@ class CmdStanMCMC(MultiChainFit[SampleConfig]):
                 x == 'lp__' or not x.endswith('__') for x in summary_data.index
             ]
         )
-        summary_data.index.name = None
         return summary_data[mask]
 
     def diagnose(self) -> str | None:
