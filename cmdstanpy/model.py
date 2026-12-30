@@ -1416,6 +1416,13 @@ class CmdStanModel:
         """
         Run CmdStan's Pathfinder variational inference algorithm.
 
+        For algorithm options left as ``None``, CmdStanPy omits the option
+        from the command and the installed CmdStan supplies its default.
+        These defaults can vary by CmdStan version. See the
+        `CmdStan Pathfinder configuration
+        <https://mc-stan.org/docs/cmdstan-guide/pathfinder_config.html>`_
+        for the current defaults.
+
         :param data: Values for all data variables in the model, specified
             either as a dictionary with entries matching the data variables,
             or as the path of a data file in JSON or Rdump format.
